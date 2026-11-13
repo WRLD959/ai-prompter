@@ -30,6 +30,15 @@ Reply with exactly this, nothing more:
 2. **What changed** — 2–4 short bullets.
 3. **To make it even better** — only if there is missing information the user could add; otherwise leave this out.
 
-## Saving
+4. `Saved: prompts/<category>/<file>.md` — one line, after the auto-save below.
 
-When the user says "save" (or similar), write the latest improved prompt to `prompts/<short-kebab-title>.md` containing the original and the improved version. Only commit or push to GitHub when the user asks.
+## Saving (automatic)
+
+The user has given standing permission for this. After every improved prompt, without being asked:
+
+1. Write it to `prompts/<category>/<short-kebab-title>.md`. Pick the category from: `web`, `code`, `writing`, `marketing`, `image`, `data`, `business`, `other`. Create the folder if it doesn't exist; add a new category only when none fits.
+2. File contents: a `# Title`, the date, `## Original` (the user's rough prompt, verbatim), `## Improved` (the prompt in a code block), `## What changed`.
+3. If the user refines the same prompt in a later message, overwrite the same file instead of creating a new one.
+4. Commit only that file with the message `Add prompt: <title>` (or `Update prompt: <title>`) and push to `origin main`.
+
+If the push fails, say so in one line and carry on; don't retry in a loop. Never commit anything outside this workspace folder.
